@@ -35,10 +35,9 @@ export default function ApiLoading({
       className={`api-loading${compact ? " api-loading-compact" : ""}${fullscreen ? " api-loading-fullscreen" : ""}${fadingOut ? " api-loading-fullscreen-exiting" : ""}`}
       role="status"
     >
-      <picture aria-hidden="true" className="api-loading-art">
-        <source media="(prefers-reduced-motion: reduce)" srcSet="/media/carga-still.png" />
+      <span aria-hidden="true" className="api-loading-art">
         <img alt="" height="96" src="/media/carga.gif" width="96" />
-      </picture>
+      </span>
       {fullscreen ? (
         <span className="api-loading-trivia">
           <strong>¿Sabías que…?</strong>

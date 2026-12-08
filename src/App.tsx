@@ -124,7 +124,7 @@ export default function App() {
   const markAppContentReady = useCallback(() => setAppContentReady(true), []);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => setMinimumLoaderTimeElapsed(true), 60_000);
+    const timeout = window.setTimeout(() => setMinimumLoaderTimeElapsed(true), 40_000);
     return () => window.clearTimeout(timeout);
   }, []);
 
