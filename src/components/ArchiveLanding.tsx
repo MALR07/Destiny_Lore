@@ -39,7 +39,10 @@ export default function ArchiveLanding({
       <div className="landing-heading">
         <span className="eyebrow">ARCHIVO DEL VIAJERO</span>
         <h2>Elige tu <em>ruta.</em></h2>
-        <p>Entra por juego, sigue las crónicas o busca cualquier elemento del universo.</p>
+        <p>
+          Archivo del Viajero: un recorrido por Destiny y Destiny 2 en español. Explora el lore y los relatos de Destiny,
+          el Grimorio, las crónicas, personajes, destinos, incursiones y lanzamientos.
+        </p>
       </div>
 
       <div className="game-portal-grid">

@@ -176,7 +176,7 @@ const DESTINY_2_RELEASE_ARTWORK: Readonly<Record<string, ReleaseArtwork>> = {
     credit: "ARTE DE BUNGIE · MONUMENTO DEL TRIUNFO",
   },
   renegades: {
-    src: "/media/site-art/lanzamientos/destiny2/desertores.jpg",
+    src: "/media/site-art/lanzamientos/destiny2/desertores.optimized.jpg",
     sourceUrl: null,
     credit: "ARTE DE BUNGIE · LOS DESERTORES",
   },
@@ -189,7 +189,7 @@ const DESTINY_1_RELEASE_ARTWORK: Readonly<Record<string, ReleaseArtwork>> = {
     credit: "ARTE DE DESTINY · BUNGIE (CREATIVE UNCUT)",
   },
   "the-dark-below": {
-    src: "/media/site-art/lanzamientos/destiny1/the-dark-below-hd.jpg",
+    src: "/media/site-art/lanzamientos/destiny1/the-dark-below-hd.optimized.jpg",
     sourceUrl: "https://destiny.fandom.com/wiki/File:TheDarkBelow.jpg",
     credit: "ARTE DE LA PROFUNDA OSCURIDAD · BUNGIE (DESTINY WIKI)",
   },
@@ -199,7 +199,7 @@ const DESTINY_1_RELEASE_ARTWORK: Readonly<Record<string, ReleaseArtwork>> = {
     credit: "ARTE DE LA CASA DE LOS LOBOS · BUNGIE (DESTINY WIKI)",
   },
   "the-taken-king": {
-    src: "/media/site-art/lanzamientos/destiny1/the-taken-king-hd.jpg",
+    src: "/media/site-art/lanzamientos/destiny1/the-taken-king-hd.optimized.jpg",
     sourceUrl: "https://destiny.fandom.com/wiki/File:Oryx4.jpg",
     credit: "FOTOGRAMA DE EL REY DE LOS POSEÍDOS · BUNGIE (DESTINY WIKI)",
   },
@@ -214,7 +214,7 @@ const DESTINY_1_RELEASE_ARTWORK: Readonly<Record<string, ReleaseArtwork>> = {
     credit: "FONDO PROMOCIONAL DE LOS SEÑORES DE HIERRO · BUNGIE (DESTINY WIKI)",
   },
   "age-of-triumph": {
-    src: "/media/site-art/lanzamientos/destiny1/age-of-triumph-art.jpg",
+    src: "/media/site-art/lanzamientos/destiny1/age-of-triumph-art.optimized.jpg",
     sourceUrl: "https://destiny.fandom.com/wiki/Age_of_Triumph",
     credit: "IMAGEN DE PRESENTACIÓN DE LA ERA DEL TRIUNFO · BUNGIE (DESTINY WIKI)",
   },

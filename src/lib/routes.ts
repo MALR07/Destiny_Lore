@@ -32,6 +32,46 @@ export function routeSlug(value: string): string {
     .replace(/^-|-$/g, "");
 }
 
+export function isSupportedArchivePath(pathname: string): boolean {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.length === 0) return true;
+
+  const [section, page, detail, identifier, extra] = parts;
+  const gameSections = ["destiny", "destiny2"];
+  const catalogGames = ["all", "destiny", "destiny1", "destiny2"];
+  const catalogCategories: CatalogCategory[] = ["all", "weapons", "armor", "characters", "places", "species", "factions", "objects"];
+
+  if (gameSections.includes(section)) {
+    if (parts.length === 1) return true;
+    if (page === "mapa-estelar") return parts.length === 2;
+    if (page === "raids") return parts.length === 2 || (parts.length === 3 && Boolean(detail));
+    if (page === "grimorio" || page === "relatos") {
+      return parts.length === 2
+        || (parts.length === 4 && detail === "carta" && Boolean(identifier))
+        || (parts.length === 4 && page === "grimorio" && detail === "seccion" && Boolean(identifier));
+    }
+    if (page === "libros" || page === "lanzamientos") return parts.length === 2 || (parts.length === 3 && Boolean(detail));
+    return false;
+  }
+
+  if (section === "cronicas") {
+    if (page === "recorrido") return parts.length === 2;
+    if (page !== "libros" && page !== "lanzamientos") return false;
+    if (parts.length === 2 || (parts.length === 3 && Boolean(detail))) return true;
+    return parts.length === 4 && catalogGames.includes(detail) && Boolean(identifier);
+  }
+
+  if (section === "universo") {
+    if (parts.length === 1) return true;
+    if (!catalogGames.includes(page)) return false;
+    if (parts.length === 2) return true;
+    if (!catalogCategories.includes(detail)) return false;
+    return parts.length === 3 || (parts.length === 4 && Boolean(identifier) && !extra);
+  }
+
+  return false;
+}
+
 export function parseArchiveRoute(pathname: string): ArchiveRoute {
   const parts = pathname.split("/").filter(Boolean);
   const game = (value?: string): ArchiveRoute["game"] =>
@@ -129,7 +169,7 @@ export function metadataForRoute(route: ArchiveRoute, groupTitle?: string, entry
   if (groupTitle) return { title: `${groupTitle} — Archivo del Viajero`, description: `Explora los relatos, el equipo y la historia de ${groupTitle} en Destiny.` };
   const gameName = route.game === "destiny1" ? "Destiny" : route.game === "destiny2" ? "Destiny 2" : "Destiny";
   const content: Record<ArchiveMode, { title: string; description: string }> = {
-    home: { title: "Archivo del Viajero — Lore de Destiny", description: "Explora el universo de Destiny: relatos, personajes, mapas, incursiones y lanzamientos en español." },
+    home: { title: "Archivo del Viajero | Lore y relatos de Destiny", description: "Archivo del Viajero: lore y relatos de Destiny en español. Recorre Destiny y Destiny 2 con el Grimorio, crónicas, mapas e incursiones." },
     game: { title: `${gameName} — Archivo del Viajero`, description: `Explora el archivo de ${gameName}: relatos, destinos, incursiones y lanzamientos.` },
     destinations: { title: `Mapa estelar de ${gameName} — Archivo del Viajero`, description: `Recorre los destinos y lugares de ${gameName} en el mapa estelar.` },
     raids: { title: `Incursiones de ${gameName} — Archivo del Viajero`, description: `Guías, botín y relatos de las incursiones de ${gameName}.` },

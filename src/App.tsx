@@ -4,9 +4,10 @@ import LoreGroupIndex from "./components/LoreGroupIndex";
 import CatalogCard from "./components/CatalogCard";
 import EquipmentTile from "./components/EquipmentTile";
 import ApiLoading from "./components/ApiLoading";
+import CookieNotice from "./components/CookieNotice";
 import { raids } from "./data/raids";
 import { getCatalog, getCatalogEntryById, getLore, getLoreEntryById, getLoreGroups } from "./lib/api";
-import { metadataForRoute, parseArchiveRoute, pathForCatalog, pathForGame, pathForGrimoirePage, pathForGroup, routeSlug } from "./lib/routes";
+import { isSupportedArchivePath, metadataForRoute, parseArchiveRoute, pathForCatalog, pathForGame, pathForGrimoirePage, pathForGroup, routeSlug } from "./lib/routes";
 import { followInternalLink } from "./lib/navigation";
 import type {
   CatalogCategory,
@@ -20,6 +21,14 @@ import type {
 } from "./types/lore";
 
 const PAGE_SIZE = 24;
+const SITE_ORIGIN = "https://archivo-viajero.netlify.app";
+
+function isNotFoundPath(pathname: string): boolean {
+  if (!isSupportedArchivePath(pathname)) return true;
+  const route = parseArchiveRoute(pathname);
+  return route.mode === "raid-detail" && !raids.some((raid) => raid.id === route.raidId);
+}
+
 const LoreReader = lazy(() => import("./components/LoreReader"));
 const D1GrimoireArchive = lazy(() => import("./components/D1GrimoireArchive"));
 const BookContext = lazy(() => import("./components/BookContext"));
@@ -120,6 +129,22 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isNotFoundPath(routePath)) {
+      document.title = "Página no encontrada — Archivo del Viajero";
+      document.querySelector<HTMLMetaElement>('meta[name="description"]')
+        ?.setAttribute("content", "La ruta solicitada no existe en el Archivo del Viajero.");
+      let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.appendChild(robots);
+      }
+      robots.content = "noindex, nofollow";
+      return;
+    }
+
+    document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+      ?.setAttribute("content", "index, follow, max-image-preview:large");
     const route = parseArchiveRoute(routePath);
     const metadata = metadataForRoute(
       route,
@@ -136,7 +161,7 @@ export default function App() {
       document.head.appendChild(canonical);
     }
     const canonicalPath = routePath.length > 1 ? routePath.replace(/\/+$/, "") : routePath;
-    canonical.href = `${window.location.origin}${canonicalPath}`;
+    canonical.href = `${SITE_ORIGIN}${canonicalPath}`;
     const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
     ogTitle?.setAttribute("content", metadata.title);
     const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
@@ -150,7 +175,8 @@ export default function App() {
       document.head.appendChild(ogUrl);
     }
     ogUrl.content = canonical.href;
-    const socialImage = `${window.location.origin}/media/site-art/portada/arte%20intro.jpg`;
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:url"]')?.setAttribute("content", canonical.href);
+    const socialImage = `${SITE_ORIGIN}/media/site-art/portada/arte%20intro.jpg`;
     document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute("content", socialImage);
     document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]')?.setAttribute("content", socialImage);
   }, [routePath, selectedGroup, selected, selectedCatalog]);
@@ -190,6 +216,10 @@ export default function App() {
   }, [searchInput]);
 
   useEffect(() => {
+    if (isNotFoundPath(routePath)) {
+      setLoading(false);
+      return;
+    }
     const controller = new AbortController();
     setLoading(true);
     setError(null);
@@ -323,6 +353,13 @@ export default function App() {
     changeMode("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function exploreArchive() {
+    if (archiveMode !== "home") {
+      returnHome();
+      return;
+    }
+    document.getElementById("rutas")?.scrollIntoView({ behavior: "smooth" });
+  }
   function openGame(gameId: "destiny1" | "destiny2") {
     setGame(gameId);
     setSelectedGroup(null);
@@ -436,6 +473,17 @@ export default function App() {
   }
   const activeRaid = raids.find((raid) => raid.id === selectedRaid);
 
+  if (isNotFoundPath(routePath)) {
+    return (
+      <main className="not-found-page">
+        <span className="eyebrow">SEÑAL PERDIDA · ERROR 404</span>
+        <h1>Esta ruta no existe.</h1>
+        <p>La coordenada que buscas no forma parte del Archivo del Viajero.</p>
+        <a className="hero-cta" href="/">VOLVER AL INICIO <span aria-hidden="true">↗</span></a>
+      </main>
+    );
+  }
+
   return (
     <Suspense fallback={<ApiLoading message="Cargando el archivo del Viajero…" />}>
       <>
@@ -457,9 +505,9 @@ export default function App() {
             <span className="eyebrow hero-eyebrow"><i /> SEÑAL DEL VIAJERO · ARCHIVO DESPERTANDO</span>
             <h1>La historia<br />vuelve <em>a vivir.</em></h1>
             <p>
-              Los guardianes forjan su destino.
+              Explora el lore y los relatos de Destiny y Destiny 2 en español.
             </p>
-            <button className="hero-cta" onClick={() => document.getElementById("rutas")?.scrollIntoView({ behavior: "smooth" })} type="button">
+            <button className="hero-cta" onClick={exploreArchive} type="button">
               EXPLORAR EL ARCHIVO <span aria-hidden="true">↓</span>
             </button>
           </div>
@@ -960,12 +1008,17 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="site-footer-brand">
-          <img alt="" height="54" src="/media/archivo.png" width="54" />
+          <img alt="" height="54" src="/media/archivo.optimized.png" width="54" />
           <span>ARCHIVO DEL VIAJERO</span>
         </div>
         <div className="site-footer-notice">
           <span>PROYECTO COMUNITARIO SIN ÁNIMO DE LUCRO · NO OFICIAL · NO AFILIADO CON BUNGIE</span>
           <span>QUE LA LUZ TE GUÍE</span>
+          <nav className="site-footer-legal" aria-label="Información legal">
+            <a href="/aviso-legal.html">Aviso legal</a>
+            <a href="/privacidad.html">Privacidad</a>
+            <a href="/cookies.html">Cookies</a>
+          </nav>
         </div>
         <nav className="site-footer-socials" aria-label="Enlaces personales">
           <a
@@ -1004,6 +1057,7 @@ export default function App() {
           </a>
         </nav>
       </footer>
+      <CookieNotice />
       {selected && selected.sourceGame !== "destiny1" && (
         <LoreReader
           entry={selected}

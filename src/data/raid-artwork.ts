@@ -84,7 +84,7 @@ const DESTINY_2_RAID_ARTWORK: Readonly<Record<string, RaidArtwork>> = {
     credit: "CAPTURA DE DESTINY 2 · BUNGIE (PRESS ROOM)",
   },
   "root-of-nightmares": {
-    src: "/media/site-art/raids/destiny2/root-of-nightmares-d2.jpg",
+    src: "/media/site-art/raids/destiny2/root-of-nightmares-d2.optimized.jpg",
     sourceUrl: "https://press.bungie.com/Root-of-Nightmares-Raid-95238",
     credit: "CAPTURA DE DESTINY 2 · BUNGIE (PRESS ROOM)",
   },
@@ -94,7 +94,7 @@ const DESTINY_2_RAID_ARTWORK: Readonly<Record<string, RaidArtwork>> = {
     credit: "CAPTURA DE DESTINY 2 · BUNGIE (PRESS ROOM)",
   },
   "salvations-edge": {
-    src: "/media/site-art/raids/destiny2/salvations-edge-d2.jpg",
+    src: "/media/site-art/raids/destiny2/salvations-edge-d2.optimized.jpg",
     sourceUrl: "https://press.bungie.com/Salvations-Edge-Raid",
     credit: "CAPTURA DE DESTINY 2 · BUNGIE (PRESS ROOM)",
   },

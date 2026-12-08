@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cómo trata el Archivo del Viajero los datos técnicos y las solicitudes de traducción." />
+    <link rel="canonical" href="https://archivo-viajero.netlify.app/privacidad.html" />
+    <link rel="stylesheet" href="/legal.css" />
+    <title>Privacidad — Archivo del Viajero</title>
+  </head>
+  <body>
+    <main class="legal-page">
+      <a class="legal-back" href="/">← Volver al Archivo del Viajero</a>
+      <p class="legal-kicker">Archivo del Viajero</p>
+      <h1>Privacidad</h1>
+      <p class="legal-updated">Última actualización: 8 de diciembre de 2026</p>
+
+      <h2>Responsable y contacto</h2>
+      <p>El responsable indicado del proyecto es MALR07. Para consultas o solicitudes relacionadas con privacidad, escribe a <a href="mailto:mledesmarodriguez04@gmail.com">mledesmarodriguez04@gmail.com</a>.</p>
+
+      <h2>Datos que trata el sitio</h2>
+      <ul>
+        <li>No hay registro de usuarios, perfiles, formularios de contacto ni analítica propia.</li>
+        <li>Cuando se solicita una traducción, el servidor usa la dirección IP recibida por Netlify para calcular un hash y limitar el uso del servicio. No guarda la IP en claro en esa tabla; los registros vencidos se eliminan al procesar solicitudes posteriores.</li>
+        <li>El texto de lore que se traduce procede del archivo del sitio y se envía desde el servidor a OpenAI para generar y guardar la traducción. No se envía el texto de la IP como parte de esa solicitud.</li>
+        <li>Netlify y el proveedor PostgreSQL configurado para el despliegue pueden procesar los datos técnicos necesarios para alojar y operar el sitio, según sus propias políticas.</li>
+      </ul>
+
+      <h2>Finalidad y conservación</h2>
+      <p>El hash de IP se utiliza para aplicar límites diarios contra abuso. El sistema elimina registros con más de siete días en una siguiente solicitud de traducción; por ello, el borrado se ejecuta cuando vuelve a utilizarse esa función. Las traducciones aprobadas se conservan en el archivo para mostrarlas a otros visitantes.</p>
+
+      <h2>Servicios de terceros</h2>
+      <p>Las solicitudes de traducción se procesan con OpenAI. La tipografía se carga desde Google Fonts y algunos vídeos se reproducen desde YouTube en modo de privacidad mejorada. Al cargar esos recursos, dichos proveedores pueden recibir datos técnicos como la dirección IP y la información básica del navegador. Consulta las políticas de cada proveedor para conocer sus tratamientos y transferencias internacionales.</p>
+
+      <h2>Solicitudes de privacidad</h2>
+      <p>Puedes escribir al correo indicado para plantear consultas o ejercer los derechos que correspondan según la normativa aplicable. Si resides en el Espacio Económico Europeo, esto puede incluir acceso, rectificación, supresión, limitación u oposición, así como presentar una reclamación ante tu autoridad de control.</p>
+
+      <nav class="legal-footer" aria-label="Documentos legales">
+        <a href="/aviso-legal.html">Aviso legal</a>
+        <a href="/cookies.html">Política de cookies</a>
+      </nav>
+    </main>
+  </body>
+</html>

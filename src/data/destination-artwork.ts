@@ -34,7 +34,7 @@ export const DESTINY1_MAP_LOCATIONS: readonly Destiny1MapLocation[] = [
     left: 50,
     top: 72,
     summary: "En la Antigua Rusia, el Cosmódromo fue el punto de partida de las naves coloniales durante la Edad de Oro. Siglos después, sus instalaciones quedaron en ruinas y se convirtieron en territorio disputado por los Caídos.",
-    artworkUrl: `${DESTINY1_DESTINATIONS_PATH}cosmodoromoi.png`,
+    artworkUrl: `${DESTINY1_DESTINATIONS_PATH}cosmodoromoi.optimized.jpg`,
     wiki: "Cosmodrome",
   },
   {
@@ -44,7 +44,7 @@ export const DESTINY1_MAP_LOCATIONS: readonly Destiny1MapLocation[] = [
     left: 50,
     top: 48,
     summary: "La Torre se alza sobre la Última Ciudad y sirve como centro de mando de la Vanguardia. Desde sus murallas, los Guardianes protegen a la humanidad bajo la mirada del Viajero.",
-    artworkUrl: `${DESTINY1_DESTINATIONS_PATH}TowerPlaza.png`,
+    artworkUrl: `${DESTINY1_DESTINATIONS_PATH}TowerPlaza.optimized.jpg`,
     wiki: "The_Tower",
   },
   {
@@ -308,7 +308,7 @@ interface DestinationArtwork {
 const DESTINATION_ARTWORK: readonly DestinationArtwork[] = [
   {
     aliases: ["cosmodrome", "old russia", "the city perimeter", "perimeter of the city", "cosmodromo", "antigua rusia", "tierra", "earth"],
-    src: `${DESTINY1_DESTINATIONS_PATH}cosmodoromoi.png`,
+    src: `${DESTINY1_DESTINATIONS_PATH}cosmodoromoi.optimized.jpg`,
     lore: "En la Antigua Rusia, el Cosmódromo fue el punto de partida de las naves coloniales durante la Edad de Oro. Siglos después, sus instalaciones quedaron en ruinas y se convirtieron en territorio disputado por los Caídos.",
     wiki: "Cosmodrome",
   },
@@ -326,7 +326,7 @@ const DESTINATION_ARTWORK: readonly DestinationArtwork[] = [
   },
   {
     aliases: ["moon", "luna"],
-    src: "/media/site-art/destinos/destiny1/lina.png",
+    src: "/media/site-art/destinos/destiny1/lina.optimized.jpg",
     lore: "La Colmena excavó bajo la superficie lunar y abrió la Boca del Infierno, una vasta red de túneles desde la que preparó su avance contra la Tierra.",
     wiki: "Moon",
   },
@@ -344,7 +344,7 @@ const DESTINATION_ARTWORK: readonly DestinationArtwork[] = [
   },
   {
     aliases: ["tower", "the tower", "torre"],
-    src: `${DESTINY1_DESTINATIONS_PATH}TowerPlaza.png`,
+    src: `${DESTINY1_DESTINATIONS_PATH}TowerPlaza.optimized.jpg`,
     lore: "La Torre se alza sobre la Última Ciudad y sirve como centro de mando de la Vanguardia. Desde sus murallas, los Guardianes protegen a la humanidad bajo la mirada del Viajero.",
     wiki: "The_Tower",
   },

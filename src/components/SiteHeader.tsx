@@ -13,7 +13,7 @@ export default function SiteHeader({ onHome, onCatalog, onChronicles }: SiteHead
   return (
     <header className="site-header">
       <a className="brand" href="/" onClick={(event) => followInternalLink(event, onHome)} aria-label="Archivo del Viajero, inicio">
-        <img className="brand-mark" src="/media/archivo.png" alt="" />
+        <img className="brand-mark" src="/media/archivo.optimized.png" alt="" />
         <span className="brand-copy">
           <strong>ARCHIVO DEL VIAJERO</strong>
           <span>UN ATLAS DEL UNIVERSO DE DESTINY</span>
