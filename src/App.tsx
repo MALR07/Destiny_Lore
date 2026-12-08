@@ -485,7 +485,7 @@ export default function App() {
   }
 
   return (
-    <Suspense fallback={<ApiLoading message="Cargando el archivo del Viajero…" />}>
+    <Suspense fallback={<ApiLoading fullscreen message="Cargando el archivo del Viajero…" />}>
       <>
       <SiteHeader
         onHome={returnHome}

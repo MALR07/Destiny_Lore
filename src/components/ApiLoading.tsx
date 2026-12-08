@@ -1,13 +1,18 @@
 interface ApiLoadingProps {
   message: string;
   compact?: boolean;
+  fullscreen?: boolean;
 }
 
-export default function ApiLoading({ message, compact = false }: ApiLoadingProps) {
+export default function ApiLoading({
+  message,
+  compact = false,
+  fullscreen = false,
+}: ApiLoadingProps) {
   return (
     <div
       aria-label={message}
-      className={`api-loading${compact ? " api-loading-compact" : ""}`}
+      className={`api-loading${compact ? " api-loading-compact" : ""}${fullscreen ? " api-loading-fullscreen" : ""}`}
       role="status"
     >
       <picture aria-hidden="true" className="api-loading-art">
