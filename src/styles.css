@@ -350,7 +350,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .api-loading-fullscreen {
   position: fixed; z-index: 100; inset: 0; flex-direction: column; gap: 18px;
   width: 100%; min-height: 100vh; min-height: 100dvh; margin: 0; padding: 24px;
-  border: 0; background: radial-gradient(ellipse at center, rgba(201,168,115,.1), transparent 42%), #080a0d;
+  border: 0; background: radial-gradient(ellipse at center, rgba(201,168,115,.1), transparent 42%), rgba(8,10,13,.52);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity .45s ease;
+}
+.api-loading-fullscreen-exiting {
+  opacity: 0; pointer-events: none;
 }
 .api-loading-fullscreen .api-loading-art {
   position: relative; flex-basis: 96px; width: 96px; height: 96px;
@@ -361,10 +366,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 50%; content: ""; animation: traveler-loading-orbit 30s linear infinite;
 }
 .api-loading-fullscreen .api-loading-art img { position: relative; }
-.api-loading-fullscreen span {
-  max-width: min(320px, 100%); color: #e2d4bc; font-size: 13px;
+.api-loading-fullscreen > span {
+  max-width: min(420px, 100%); color: #e2d4bc; font-size: 13px;
   animation: traveler-loading-pulse 2.4s ease-in-out infinite;
 }
+.api-loading-trivia { display: flex; flex-direction: column; gap: 6px; }
+.api-loading-trivia strong { color: #d7bb88; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
 @keyframes traveler-loading-orbit {
   to { transform: rotate(360deg); }
 }

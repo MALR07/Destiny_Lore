@@ -1,10 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import LoreCard from "./components/LoreCard";
 import LoreGroupIndex from "./components/LoreGroupIndex";
 import CatalogCard from "./components/CatalogCard";
 import EquipmentTile from "./components/EquipmentTile";
 import ApiLoading from "./components/ApiLoading";
+import ArchiveLanding from "./components/ArchiveLanding";
 import CookieNotice from "./components/CookieNotice";
+import SiteHeader from "./components/SiteHeader";
 import { raids } from "./data/raids";
 import { getCatalog, getCatalogEntryById, getLore, getLoreEntryById, getLoreGroups } from "./lib/api";
 import { isSupportedArchivePath, metadataForRoute, parseArchiveRoute, pathForCatalog, pathForGame, pathForGrimoirePage, pathForGroup, routeSlug } from "./lib/routes";
@@ -35,12 +37,57 @@ const BookContext = lazy(() => import("./components/BookContext"));
 const ReleaseArchiveDetail = lazy(() => import("./components/ReleaseArchiveDetail"));
 const TimelineArchive = lazy(() => import("./components/TimelineArchive"));
 const CatalogReader = lazy(() => import("./components/CatalogReader"));
-const SiteHeader = lazy(() => import("./components/SiteHeader"));
-const ArchiveLanding = lazy(() => import("./components/ArchiveLanding"));
 const GamePortal = lazy(() => import("./components/GamePortal"));
 const StellarMap = lazy(() => import("./components/StellarMap"));
 const RaidArchive = lazy(() => import("./components/RaidArchive"));
 const RaidDetail = lazy(() => import("./components/RaidDetail"));
+
+function AppReadySignal({ onReady }: { onReady: () => void }) {
+  useEffect(() => {
+    onReady();
+  }, [onReady]);
+  return null;
+}
+
+function waitForInitialLoaders() {
+  const root = document.getElementById("root");
+  if (!root) return Promise.resolve();
+  const hasPendingLoader = () => Boolean(root.querySelector(".api-loading:not(.api-loading-fullscreen)"));
+  if (!hasPendingLoader()) return Promise.resolve();
+
+  return new Promise<void>((resolve) => {
+    const observer = new MutationObserver(() => {
+      if (hasPendingLoader()) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
+  });
+}
+
+async function waitForInitialAssets() {
+  await document.fonts.ready;
+  await waitForInitialLoaders();
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>("#root img"))
+    .filter((image) => {
+      if (image.loading !== "lazy") return true;
+      const bounds = image.getBoundingClientRect();
+      return bounds.top < window.innerHeight && bounds.bottom > 0;
+    });
+
+  await Promise.all(images.map((image) => {
+    if (image.complete) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      const finish = () => {
+        image.removeEventListener("load", finish);
+        image.removeEventListener("error", finish);
+        resolve();
+      };
+      image.addEventListener("load", finish, { once: true });
+      image.addEventListener("error", finish, { once: true });
+    });
+  }));
+}
 
 export default function App() {
   const initialRoute = parseArchiveRoute(window.location.pathname);
@@ -70,6 +117,35 @@ export default function App() {
   const [catalogResult, setCatalogResult] = useState<CatalogPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [documentLoaded, setDocumentLoaded] = useState(() => document.readyState === "complete");
+  const [appContentReady, setAppContentReady] = useState(false);
+  const [initialLoaderStage, setInitialLoaderStage] = useState<"loading" | "fading" | "hidden">("loading");
+  const markAppContentReady = useCallback(() => setAppContentReady(true), []);
+
+  useEffect(() => {
+    if (documentLoaded) return;
+    const markDocumentLoaded = () => setDocumentLoaded(true);
+    window.addEventListener("load", markDocumentLoaded, { once: true });
+    if (document.readyState === "complete") markDocumentLoaded();
+    return () => window.removeEventListener("load", markDocumentLoaded);
+  }, [documentLoaded]);
+
+  useEffect(() => {
+    if (!documentLoaded || !appContentReady || loading) return;
+    let active = true;
+    let timeout: number | undefined;
+    const finishInitialLoading = async () => {
+      await waitForInitialAssets();
+      if (!active) return;
+      setInitialLoaderStage("fading");
+      timeout = window.setTimeout(() => setInitialLoaderStage("hidden"), 450);
+    };
+    void finishInitialLoading();
+    return () => {
+      active = false;
+      if (timeout !== undefined) window.clearTimeout(timeout);
+    };
+  }, [appContentReady, documentLoaded, loading]);
 
   function navigatePath(path: string, returnPath = window.location.pathname) {
     if (path === window.location.pathname) return;
@@ -485,8 +561,10 @@ export default function App() {
   }
 
   return (
-    <Suspense fallback={<ApiLoading fullscreen message="Cargando el archivo del Viajero…" />}>
+    <>
+      <Suspense fallback={<ApiLoading fullscreen message="Cargando el archivo del Viajero…" />}>
       <>
+      <AppReadySignal onReady={markAppContentReady} />
       <SiteHeader
         onHome={returnHome}
         onCatalog={openUniverse}
@@ -1077,7 +1155,15 @@ export default function App() {
           }}
         />
       )}
-      </>
-    </Suspense>
+        </>
+      </Suspense>
+      {initialLoaderStage !== "hidden" && (
+        <ApiLoading
+          fadingOut={initialLoaderStage === "fading"}
+          fullscreen
+          message="Preparando el Archivo del Viajero…"
+        />
+      )}
+    </>
   );
 }
