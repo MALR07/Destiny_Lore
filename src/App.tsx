@@ -119,8 +119,14 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [documentLoaded, setDocumentLoaded] = useState(() => document.readyState === "complete");
   const [appContentReady, setAppContentReady] = useState(false);
+  const [minimumLoaderTimeElapsed, setMinimumLoaderTimeElapsed] = useState(false);
   const [initialLoaderStage, setInitialLoaderStage] = useState<"loading" | "fading" | "hidden">("loading");
   const markAppContentReady = useCallback(() => setAppContentReady(true), []);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setMinimumLoaderTimeElapsed(true), 60_000);
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   useEffect(() => {
     if (documentLoaded) return;
@@ -131,7 +137,7 @@ export default function App() {
   }, [documentLoaded]);
 
   useEffect(() => {
-    if (!documentLoaded || !appContentReady || loading) return;
+    if (!documentLoaded || !appContentReady || !minimumLoaderTimeElapsed || loading) return;
     let active = true;
     let timeout: number | undefined;
     const finishInitialLoading = async () => {
@@ -145,7 +151,7 @@ export default function App() {
       active = false;
       if (timeout !== undefined) window.clearTimeout(timeout);
     };
-  }, [appContentReady, documentLoaded, loading]);
+  }, [appContentReady, documentLoaded, loading, minimumLoaderTimeElapsed]);
 
   function navigatePath(path: string, returnPath = window.location.pathname) {
     if (path === window.location.pathname) return;
