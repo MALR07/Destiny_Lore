@@ -39,7 +39,7 @@ export function isSupportedArchivePath(pathname: string): boolean {
   const [section, page, detail, identifier, extra] = parts;
   const gameSections = ["destiny", "destiny2"];
   const catalogGames = ["all", "destiny", "destiny1", "destiny2"];
-  const catalogCategories: CatalogCategory[] = ["all", "weapons", "armor", "characters", "places", "species", "factions", "objects"];
+  const catalogCategories: string[] = ["all", "weapons", "armor", "characters", "places", "species", "factions", "objects"];
 
   if (gameSections.includes(section)) {
     if (parts.length === 1) return true;
