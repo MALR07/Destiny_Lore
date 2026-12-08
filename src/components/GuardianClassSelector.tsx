@@ -120,7 +120,12 @@ export default function GuardianClassSelector() {
   const [selectedSuper, setSelectedSuper] = useState<SuperId | null>(null);
   const [isSubclassPickerOpen, setIsSubclassPickerOpen] = useState(false);
   const showcaseVideo = useRef<HTMLVideoElement>(null);
+  const [videoStatus, setVideoStatus] = useState<{
+    classId: GuardianClassId;
+    status: "loading" | "ready" | "unavailable";
+  }>({ classId: "titan", status: "loading" });
   const previewClass = selectedClass ?? "titan";
+  const currentVideoStatus = videoStatus.classId === previewClass ? videoStatus.status : "loading";
   const guardianClass = GUARDIAN_CLASSES.find((entry) => entry.id === previewClass) ?? GUARDIAN_CLASSES[0];
   const subclass = selectedSubclass
     ? SUBCLASSES.find((entry) => entry.id === selectedSubclass) ?? null
@@ -169,6 +174,10 @@ export default function GuardianClassSelector() {
             preload={previewClass === "titan" ? "auto" : "metadata"}
             ref={showcaseVideo}
             src={CLASS_PREVIEW_VIDEOS[previewClass]}
+            onCanPlay={() => setVideoStatus({ classId: previewClass, status: "ready" })}
+            onError={() => setVideoStatus({ classId: previewClass, status: "unavailable" })}
+            onLoadStart={() => setVideoStatus({ classId: previewClass, status: "loading" })}
+            onWaiting={() => setVideoStatus({ classId: previewClass, status: "loading" })}
           />
           {selectedClass && subclass && artworkUrl ? (
             <div className="guardian-showcase-content" key={`${selectedClass}-${subclass.id}`}>
@@ -189,6 +198,16 @@ export default function GuardianClassSelector() {
             <span>{selectedClass ? guardianClass.name.toLocaleUpperCase("es") : "ELIGE TU LEYENDA"}</span>
             <span>{subclass ? subclass.element : "PASO 01"}</span>
           </div>
+          {currentVideoStatus !== "ready" && (
+            <div className="guardian-showcase-video-status" role="status">
+              <img alt="" height="64" src="/media/carga.gif" width="64" />
+              <span>
+                {currentVideoStatus === "unavailable"
+                  ? "Vídeo no disponible · mostrando animación"
+                  : "Cargando vista previa…"}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="guardian-class-panel">
